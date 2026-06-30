@@ -1,0 +1,60 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  cursor: crosshair;
+  user-select: none;
+}
+
+#c {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+/* 라이브 스트림용 비디오는 화면 밖에 숨겨두고 캔버스로만 그린다 */
+#vid {
+  position: absolute;
+  left: -10000px;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* HUD — Nike chrome: ink pill, canvas text, sale-red as the only signal */
+.hud {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 9px 18px;
+  background: #111111;
+  color: #ffffff;
+  font: 500 13px/1.4 "Helvetica Now Text", "Helvetica Neue", Arial, "Malgun Gothic", sans-serif;
+  border-radius: 9999px;
+  border: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 10;
+}
+.hud.rec {
+  background: #ffffff;
+  color: #111111;
+  border: 1px solid #cacacb;
+}
+.hud b { color: inherit; font-weight: 500; }
+.hud .dot {
+  display: inline-block;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: #d30005;
+  margin-right: 7px;
+  vertical-align: middle;
+  animation: blink 1s steps(2, start) infinite;
+}
+@keyframes blink { 50% { opacity: 0.2; } }

@@ -1,0 +1,30 @@
+{
+  "name": "mouse-zoomit",
+  "version": "1.0.0",
+  "description": "마우스 클릭 하이라이트 / 줌잇 / 라이브 줌 / 화면 캡쳐 / 동영상 녹화 도구 (Electron)",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "icon": "node scripts/make-icon.js",
+    "predist": "node scripts/make-icon.js",
+    "dist": "electron-builder"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^31.3.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.mzit.app",
+    "productName": "MouseZoomIt",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    }
+  }
+}
